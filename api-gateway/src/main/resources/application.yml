@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: user-management
+          uri: http://spring-demo2:8081
+          predicates:
+            - Path=/users/**
+
+        - id: device-management
+          uri: http://spring-demo1:8082
+          predicates:
+            - Path=/devices/**
+
+        - id: auth-service
+          uri: http://spring-demo3:8084
+          predicates:
+            - Path=/auth/**
+
+server:
+  port: 8083
+
+logging:
+  level:
+    com.example.apigateway: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+
+jwt:
+  secret: mysecretkey_change_this_to_something_very_long_and_secure_512bits
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Auth Service
+        url: /auth/v3/api-docs
+      - name: User Management
+        url: /users/v3/api-docs
+      - name: Device Management
+        url: /devices/v3/api-docs
