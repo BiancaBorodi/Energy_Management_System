@@ -98,6 +98,9 @@ public class AuthenticationFilter implements GlobalFilter, Ordered {
             if (path.equals("/devices/my-devices") && method.equals("GET")) {
                 return true;
             }
+            if (path.startsWith("/monitoring/") && method.equals("GET")) {
+                return true;
+            }
             if (path.startsWith("/users/") && method.equals("GET")) {
                 return false;
             }

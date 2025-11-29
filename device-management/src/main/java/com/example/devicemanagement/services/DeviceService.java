@@ -1,13 +1,16 @@
 package com.example.devicemanagement.services;
 
+import com.example.devicemanagement.config.RabbitConfig;
 import com.example.devicemanagement.dtos.DeviceDTO;
 import com.example.devicemanagement.dtos.DeviceDetailsDTO;
 import com.example.devicemanagement.dtos.builders.DeviceBuilder;
 import com.example.devicemanagement.entities.Device;
 import com.example.devicemanagement.handlers.exceptions.model.ResourceNotFoundException;
 import com.example.devicemanagement.repositories.DeviceRepository;
+import com.example.devicemanagement.repositories.ValidUserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,10 +24,14 @@ import java.util.stream.Collectors;
 public class DeviceService {
     private static final Logger LOGGER = LoggerFactory.getLogger(DeviceService.class);
     private final DeviceRepository deviceRepository;
+    private final ValidUserRepository validUserRepository;
+    private final RabbitTemplate rabbitTemplate;
 
     @Autowired
-    public DeviceService(DeviceRepository deviceRepository) {
+    public DeviceService(DeviceRepository deviceRepository, ValidUserRepository validUserRepository, RabbitTemplate rabbitTemplate) {
         this.deviceRepository = deviceRepository;
+        this.validUserRepository = validUserRepository;
+        this.rabbitTemplate = rabbitTemplate;
     }
 
     public List<DeviceDTO> findAllDevices() {
@@ -65,6 +72,14 @@ public class DeviceService {
         Device device = DeviceBuilder.toEntity(deviceDTO);
         device = deviceRepository.save(device);
         LOGGER.debug("Device with id {} was inserted in db", device.getId());
+
+        try {
+            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "device.created", device.getId());
+            LOGGER.info("Published device.created event for Device ID: {}", device.getId());
+        } catch (Exception e) {
+            LOGGER.error("Failed to publish device creation event", e);
+        }
+
         return device.getId();
     }
 
@@ -76,6 +91,13 @@ public class DeviceService {
         }
         deviceRepository.deleteById(id);
         LOGGER.debug("Device with id {} was deleted from db", id);
+
+        try {
+            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "device.deleted", id);
+            LOGGER.info("Published device.deleted event for Device ID: {}", id);
+        } catch (Exception e) {
+            LOGGER.error("Failed to publish device deletion event", e);
+        }
     }
 
     public DeviceDetailsDTO updateDevice(UUID id, DeviceDetailsDTO deviceDTO) {
@@ -95,6 +117,11 @@ public class DeviceService {
     }
 
     public DeviceDetailsDTO assignDeviceToUser(UUID deviceId, UUID userId) {
+        if (!validUserRepository.existsById(userId)) {
+            LOGGER.warn("Attempted to assign device to unknown User ID: {}", userId);
+            throw new ResourceNotFoundException("User (synced) with id: " + userId);
+        }
+
         Optional<Device> deviceOptional = deviceRepository.findById(deviceId);
         if (!deviceOptional.isPresent()) {
             LOGGER.error("Device with id {} was not found in db", deviceId);

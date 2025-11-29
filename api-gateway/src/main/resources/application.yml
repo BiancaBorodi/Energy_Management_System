@@ -19,6 +19,14 @@ spring:
           predicates:
             - Path=/auth/**
 
+        - id: monitoring-service
+          uri: http://spring-demo4:8085
+          predicates:
+            - Path=/monitoring/**
+
+jwt:
+  secret: mysecretkey_change_this_to_something_very_long_and_secure_512bits
+
 server:
   port: 8083
 
@@ -26,9 +34,6 @@ logging:
   level:
     com.example.apigateway: DEBUG
     org.springframework.cloud.gateway: DEBUG
-
-jwt:
-  secret: mysecretkey_change_this_to_something_very_long_and_secure_512bits
 
 springdoc:
   swagger-ui:
@@ -39,3 +44,5 @@ springdoc:
         url: /users/v3/api-docs
       - name: Device Management
         url: /devices/v3/api-docs
+      - name: Monitoring Service
+        url: /monitoring/v3/api-docs

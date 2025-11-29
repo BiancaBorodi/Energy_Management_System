@@ -9,6 +9,8 @@
         <option value="$PROJECT_DIR$/user-management/pom.xml" />
         <option value="$PROJECT_DIR$/authentication-service/pom.xml" />
         <option value="$PROJECT_DIR$/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/monitoring-service/pom.xml" />
+        <option value="$PROJECT_DIR$/sensor-simulator/pom.xml" />
       </list>
     </option>
   </component>

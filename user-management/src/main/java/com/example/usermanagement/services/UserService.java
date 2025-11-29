@@ -1,5 +1,6 @@
 package com.example.usermanagement.services;
 
+import com.example.usermanagement.config.RabbitConfig;
 import com.example.usermanagement.dtos.UserDetailsDTO;
 import com.example.usermanagement.dtos.builders.UserBuilder;
 import com.example.usermanagement.entities.User;
@@ -7,6 +8,7 @@ import com.example.usermanagement.handlers.exceptions.model.ResourceNotFoundExce
 import com.example.usermanagement.repositories.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -20,17 +22,17 @@ import java.util.stream.Collectors;
 public class UserService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserService.class);
     private final UserRepository userRepository;
+    private final RabbitTemplate rabbitTemplate;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, RabbitTemplate rabbitTemplate) {
         this.userRepository = userRepository;
+        this.rabbitTemplate = rabbitTemplate;
     }
 
     public List<UserDetailsDTO> findAllUsers() {
         List<User> userList = userRepository.findAll();
-        return userList.stream()
-                .map(UserBuilder::toUserDetailsDTO)
-                .collect(Collectors.toList());
+        return userList.stream().map(UserBuilder::toUserDetailsDTO).collect(Collectors.toList());
     }
 
     public UserDetailsDTO findUserById(UUID id) {
@@ -50,6 +52,14 @@ public class UserService {
         User user = UserBuilder.toEntity(userDTO);
         user = userRepository.save(user);
         LOGGER.debug("User with id {} was inserted in db", user.getId());
+
+        try {
+            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "user.created", user.getId());
+            LOGGER.info("Published user.created event for User ID: {}", user.getId());
+        } catch (Exception e) {
+            LOGGER.error("Failed to publish user creation event", e);
+        }
+
         return user.getId();
     }
 
@@ -61,6 +71,13 @@ public class UserService {
         }
         userRepository.deleteById(id);
         LOGGER.debug("User with id {} was deleted from db", id);
+
+        try {
+            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "user.deleted", id);
+            LOGGER.info("Published user.deleted event for User ID: {}", id);
+        } catch (Exception e) {
+            LOGGER.error("Failed to publish user deletion event", e);
+        }
     }
 
     public UserDetailsDTO updateUser(UUID id, UserDetailsDTO userDTO) {
