@@ -1,0 +1,231 @@
+version: '3.9'
+
+services:
+  # --- FRONTEND & PROXY ---
+  nginx:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: nginx
+    restart: always
+    ports:
+      - "3000:80"
+    networks:
+      - proxy-network
+
+  traefik:
+    image: traefik:v3.0
+    container_name: traefik
+    restart: always
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+      - "./traefik.yml:/etc/traefik/traefik.yml:ro"
+      - "./dynamic:/etc/traefik/dynamic:ro"
+      - "./logs:/var/log/traefik"
+    develop:
+      watch:
+        - path: ./dynamic
+          action: restart
+    networks:
+      - proxy-network
+
+  # --- API GATEWAY ---
+  api-gateway:
+    image: gateway-img
+    container_name: api-gateway
+    ports:
+      - "8083:8083"
+    depends_on:
+      - spring-demo1
+      - spring-demo2
+      - spring-demo3
+      - spring-demo4
+    networks:
+      - proxy-network
+    restart: on-failure
+
+  # --- DEVICE MANAGEMENT ---
+  db1:
+    image: mysql:8.0
+    container_name: db1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: bianca4
+      MYSQL_DATABASE: device_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - device-db:/var/lib/mysql
+    networks:
+      - proxy-network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pbianca4"]
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+
+  spring-demo1:
+    image: device-img
+    container_name: spring-demo1
+    environment:
+      - DB_IP=db1
+      - DB_PORT=3306
+      - DB_DBNAME=device_db
+      - DB_USER=root
+      - DB_PASSWORD=bianca4
+      - RABBITMQ_URL=amqps://xxafisnr:68ya3ptgO2vzwLsPPs-GrnxXW-y1YSHm@kangaroo.rmq.cloudamqp.com/xxafisnr
+    depends_on:
+      db1:
+        condition: service_healthy
+    networks:
+      - proxy-network
+    restart: on-failure
+
+  # --- USER MANAGEMENT ---
+  db2:
+    image: mysql:8.0
+    container_name: db2
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: bianca4
+      MYSQL_DATABASE: user_db
+    ports:
+      - "3308:3306"
+    volumes:
+      - user-db:/var/lib/mysql
+    networks:
+      - proxy-network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pbianca4"]
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+
+  spring-demo2:
+    image: user-img
+    container_name: spring-demo2
+    environment:
+      - DB_IP=db2
+      - DB_PORT=3306
+      - DB_DBNAME=user_db
+      - DB_USER=root
+      - DB_PASSWORD=bianca4
+      - RABBITMQ_URL=amqps://xxafisnr:68ya3ptgO2vzwLsPPs-GrnxXW-y1YSHm@kangaroo.rmq.cloudamqp.com/xxafisnr
+    depends_on:
+      db2:
+        condition: service_healthy
+    networks:
+      - proxy-network
+    restart: on-failure
+
+  # --- AUTH SERVICE ---
+  db3:
+    image: mysql:8.0
+    container_name: db3
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: bianca4
+      MYSQL_DATABASE: auth_db
+    ports:
+      - "3309:3306"
+    volumes:
+      - auth-db:/var/lib/mysql
+    networks:
+      - proxy-network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pbianca4"]
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+
+  spring-demo3:
+    image: auth-img
+    container_name: spring-demo3
+    environment:
+      - DB_IP=db3
+      - DB_PORT=3306
+      - DB_DBNAME=auth_db
+      - DB_USER=root
+      - DB_PASSWORD=bianca4
+    depends_on:
+      db3:
+        condition: service_healthy
+    networks:
+      - proxy-network
+    restart: on-failure
+
+  # --- MONITORING SERVICE ---
+  db4:
+    image: mysql:8.0
+    container_name: db4
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: bianca4
+      MYSQL_DATABASE: monitoring_db
+    ports:
+      - "3310:3306"
+    volumes:
+      - monitoring-db:/var/lib/mysql
+    networks:
+      - proxy-network
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pbianca4"]
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+
+  spring-demo4:
+    image: monitoring-img
+    container_name: spring-demo4
+    environment:
+      - DB_IP=db4
+      - DB_DBNAME=monitoring_db
+      - DB_USER=root
+      - DB_PASSWORD=bianca4
+      - RABBITMQ_URL=amqps://xxafisnr:68ya3ptgO2vzwLsPPs-GrnxXW-y1YSHm@kangaroo.rmq.cloudamqp.com/xxafisnr
+    depends_on:
+      db4:
+        condition: service_healthy
+    networks:
+      - proxy-network
+    restart: on-failure
+
+  # --- SENSOR SIMULATOR ---
+  sensor-simulator:
+    build:
+      context: ../sensor-simulator
+      dockerfile: Dockerfile
+    container_name: sensor-simulator
+    restart: always
+    environment:
+      - DEVICE_ID=174d18bf-cb6a-45fa-a350-7860216fd36b
+      - RABBITMQ_URL=amqps://xxafisnr:68ya3ptgO2vzwLsPPs-GrnxXW-y1YSHm@kangaroo.rmq.cloudamqp.com/xxafisnr
+    networks:
+      - proxy-network
+
+  backend:
+    image: python:3.10-slim
+    container_name: backend
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: ["sh", "-c", "pip install flask && python app.py"]
+    networks:
+      - proxy-network
+
+volumes:
+  device-db:
+  user-db:
+  auth-db:
+  monitoring-db:
+
+networks:
+  proxy-network:
+    driver: bridge

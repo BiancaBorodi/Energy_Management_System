@@ -1,0 +1,350 @@
+2025-11-11T16:30:49Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T16:30:49Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T16:30:49Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T16:30:49Z INF Starting provider *traefik.Provider
+2025-11-11T16:30:49Z INF Starting provider *docker.Provider
+2025-11-11T16:30:49Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T16:30:54Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:30:54Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:30:55Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-0042a6b16506cd04c5935ee007557106b928b1c86521b9891be70c57654f0259 providerName=docker serviceName=device-service
+2025-11-11T16:30:55Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-0042a6b16506cd04c5935ee007557106b928b1c86521b9891be70c57654f0259 providerName=docker serviceName=device-service
+2025-11-11T16:30:55Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-e77ede188a47a473b6250d517bb51d7b886bae01e53e41f25688b2b4653b2609 providerName=docker serviceName=auth-service
+2025-11-11T16:30:55Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-e77ede188a47a473b6250d517bb51d7b886bae01e53e41f25688b2b4653b2609 providerName=docker serviceName=auth-service
+2025-11-11T16:30:55Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:30:55Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:30:56Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-0042a6b16506cd04c5935ee007557106b928b1c86521b9891be70c57654f0259 providerName=docker serviceName=device-service
+2025-11-11T16:30:56Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-0042a6b16506cd04c5935ee007557106b928b1c86521b9891be70c57654f0259 providerName=docker serviceName=device-service
+2025-11-11T16:30:56Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-e77ede188a47a473b6250d517bb51d7b886bae01e53e41f25688b2b4653b2609 providerName=docker serviceName=auth-service
+2025-11-11T16:30:56Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-e77ede188a47a473b6250d517bb51d7b886bae01e53e41f25688b2b4653b2609 providerName=docker serviceName=auth-service
+2025-11-11T16:30:56Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:30:56Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-498f5e73050acac8bfbedfd6a7de639e0e06eea8310f978b8cef9b24dbebfdf1 providerName=docker serviceName=user-service
+2025-11-11T16:41:45Z WRN A new release has been found: 3.6.0. Please consider updating.
+2025-11-11T18:19:35Z INF I have to go...
+2025-11-11T18:19:35Z INF Stopping server gracefully
+2025-11-11T18:19:35Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:19:35Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:19:35Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:19:35Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:19:35Z INF Server stopped
+2025-11-11T18:19:35Z INF Shutting down
+2025-11-11T18:19:47Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T18:19:47Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T18:19:47Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T18:19:47Z INF Starting provider *docker.Provider
+2025-11-11T18:19:47Z INF Starting provider *traefik.Provider
+2025-11-11T18:19:47Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-39082f0de128d7c15a20e49b3243978c969691ceb87750c6efbd38f9b0c985d8 providerName=docker serviceName=auth-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-39082f0de128d7c15a20e49b3243978c969691ceb87750c6efbd38f9b0c985d8 providerName=docker serviceName=auth-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-098aadb9dce3aeeecd367dc6595fad5a23c065ec2f5f3126325d2d9e2699d608 providerName=docker serviceName=user-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-098aadb9dce3aeeecd367dc6595fad5a23c065ec2f5f3126325d2d9e2699d608 providerName=docker serviceName=user-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-39082f0de128d7c15a20e49b3243978c969691ceb87750c6efbd38f9b0c985d8 providerName=docker serviceName=auth-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-39082f0de128d7c15a20e49b3243978c969691ceb87750c6efbd38f9b0c985d8 providerName=docker serviceName=auth-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-098aadb9dce3aeeecd367dc6595fad5a23c065ec2f5f3126325d2d9e2699d608 providerName=docker serviceName=user-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-098aadb9dce3aeeecd367dc6595fad5a23c065ec2f5f3126325d2d9e2699d608 providerName=docker serviceName=user-service
+2025-11-11T18:19:58Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:19:58Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-06e0d3f26a6936f068a34a1c7ccc6b4c3bcaa2ac17ec88aa3d408f5ea929a747 providerName=docker serviceName=device-service
+2025-11-11T18:30:43Z WRN A new release has been found: 3.6.0. Please consider updating.
+2025-11-11T18:37:25Z INF I have to go...
+2025-11-11T18:37:25Z INF Stopping server gracefully
+2025-11-11T18:37:25Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:37:25Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:37:25Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:37:25Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:37:25Z INF Server stopped
+2025-11-11T18:37:25Z INF Shutting down
+2025-11-11T18:37:34Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T18:37:34Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T18:37:34Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T18:37:34Z INF Starting provider *traefik.Provider
+2025-11-11T18:37:34Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T18:37:34Z INF Starting provider *docker.Provider
+2025-11-11T18:37:47Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:47Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:47Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-afc5a4cd859c0526bd76a9f0627e807be81a6d0fb12c78223f37f30e99de8407 providerName=docker serviceName=device-service
+2025-11-11T18:37:47Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-afc5a4cd859c0526bd76a9f0627e807be81a6d0fb12c78223f37f30e99de8407 providerName=docker serviceName=device-service
+2025-11-11T18:37:47Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:47Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:47Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-cd79a579b3bf237b9192f0c229396a012132bafe338e0c64a3dc8a64edfc1a4d providerName=docker serviceName=user-service
+2025-11-11T18:37:47Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-cd79a579b3bf237b9192f0c229396a012132bafe338e0c64a3dc8a64edfc1a4d providerName=docker serviceName=user-service
+2025-11-11T18:37:48Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-afc5a4cd859c0526bd76a9f0627e807be81a6d0fb12c78223f37f30e99de8407 providerName=docker serviceName=device-service
+2025-11-11T18:37:48Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-afc5a4cd859c0526bd76a9f0627e807be81a6d0fb12c78223f37f30e99de8407 providerName=docker serviceName=device-service
+2025-11-11T18:37:48Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:48Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-ca1c24437c625e1b90dba8e69c0f771940a66c106eb48463a0b5b1b3a69b9ec3 providerName=docker serviceName=auth-service
+2025-11-11T18:37:48Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-cd79a579b3bf237b9192f0c229396a012132bafe338e0c64a3dc8a64edfc1a4d providerName=docker serviceName=user-service
+2025-11-11T18:37:48Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-cd79a579b3bf237b9192f0c229396a012132bafe338e0c64a3dc8a64edfc1a4d providerName=docker serviceName=user-service
+2025-11-11T18:48:29Z WRN A new release has been found: 3.6.0. Please consider updating.
+2025-11-11T18:50:31Z INF I have to go...
+2025-11-11T18:50:31Z INF Stopping server gracefully
+2025-11-11T18:50:31Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:50:31Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:50:31Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T18:50:31Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T18:50:31Z INF Server stopped
+2025-11-11T18:50:31Z INF Shutting down
+2025-11-11T18:50:39Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T18:50:39Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T18:50:39Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T18:50:39Z INF Starting provider *docker.Provider
+2025-11-11T18:50:39Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T18:50:39Z INF Starting provider *traefik.Provider
+2025-11-11T18:50:52Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:52Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:52Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-de86bf4de45f512484c9dca33460e2f7cd7269b291c102af39be2b8cc1da87fc providerName=docker serviceName=device-service
+2025-11-11T18:50:52Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-de86bf4de45f512484c9dca33460e2f7cd7269b291c102af39be2b8cc1da87fc providerName=docker serviceName=device-service
+2025-11-11T18:50:52Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:52Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:54Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-de86bf4de45f512484c9dca33460e2f7cd7269b291c102af39be2b8cc1da87fc providerName=docker serviceName=device-service
+2025-11-11T18:50:54Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-de86bf4de45f512484c9dca33460e2f7cd7269b291c102af39be2b8cc1da87fc providerName=docker serviceName=device-service
+2025-11-11T18:50:54Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:54Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-c32b27869d3a77f3a318fc0b3544d1c91ac13fef1fc89c2f7e8dd2df1afed008 providerName=docker serviceName=user-service
+2025-11-11T18:50:54Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-aa405bcf099b20db8b442cd1f7c53e4db5b8afe7c30b92b2b33ff31b90433940 providerName=docker serviceName=auth-service
+2025-11-11T18:50:54Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-aa405bcf099b20db8b442cd1f7c53e4db5b8afe7c30b92b2b33ff31b90433940 providerName=docker serviceName=auth-service
+2025-11-11T19:00:09Z INF I have to go...
+2025-11-11T19:00:09Z INF Stopping server gracefully
+2025-11-11T19:00:09Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T19:00:09Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T19:00:09Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T19:00:09Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T19:00:09Z INF Server stopped
+2025-11-11T19:00:09Z INF Shutting down
+2025-11-11T19:00:18Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T19:00:18Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T19:00:18Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T19:00:18Z INF Starting provider *traefik.Provider
+2025-11-11T19:00:18Z INF Starting provider *docker.Provider
+2025-11-11T19:00:18Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T19:00:28Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:00:28Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:00:29Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-78a0e9daf6369d1bd73b0da3b8066427fda5bafa0405bc203e9dfb772d2e7c17 providerName=docker serviceName=device-service
+2025-11-11T19:00:29Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-78a0e9daf6369d1bd73b0da3b8066427fda5bafa0405bc203e9dfb772d2e7c17 providerName=docker serviceName=device-service
+2025-11-11T19:00:29Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:00:29Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:00:29Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-7e64dd90139670b81113f824870d98797b9b4d439f836f9c5ca5c7f35eb39bc3 providerName=docker serviceName=user-service
+2025-11-11T19:00:29Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-7e64dd90139670b81113f824870d98797b9b4d439f836f9c5ca5c7f35eb39bc3 providerName=docker serviceName=user-service
+2025-11-11T19:00:29Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-78a0e9daf6369d1bd73b0da3b8066427fda5bafa0405bc203e9dfb772d2e7c17 providerName=docker serviceName=device-service
+2025-11-11T19:00:29Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-78a0e9daf6369d1bd73b0da3b8066427fda5bafa0405bc203e9dfb772d2e7c17 providerName=docker serviceName=device-service
+2025-11-11T19:00:29Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:00:29Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-f0b57806dac8c9f65a211a2f1852dac4a9f371e2d08a9b99fc66d977d403ebf8 providerName=docker serviceName=auth-service
+2025-11-11T19:11:13Z WRN A new release has been found: 3.6.0. Please consider updating.
+2025-11-11T19:47:44Z INF I have to go...
+2025-11-11T19:47:44Z INF Stopping server gracefully
+2025-11-11T19:47:44Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T19:47:44Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T19:47:44Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T19:47:44Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T19:47:44Z INF Server stopped
+2025-11-11T19:47:44Z INF Shutting down
+2025-11-11T19:47:56Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T19:47:56Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T19:47:56Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T19:47:56Z INF Starting provider *traefik.Provider
+2025-11-11T19:47:56Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T19:47:56Z INF Starting provider *docker.Provider
+2025-11-11T19:48:09Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:48:09Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:48:09Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-998a5bd12ad689f3c819e3c89a3b7c34a35b07167e1f3d4cbbb909805135a7a1 providerName=docker serviceName=auth-service
+2025-11-11T19:48:09Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-998a5bd12ad689f3c819e3c89a3b7c34a35b07167e1f3d4cbbb909805135a7a1 providerName=docker serviceName=auth-service
+2025-11-11T19:48:09Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-35a1c7e73746c5916a230fefde8d5876cbfe478e107ecebb5530a0f5f3afd4a9 providerName=docker serviceName=user-service
+2025-11-11T19:48:09Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-35a1c7e73746c5916a230fefde8d5876cbfe478e107ecebb5530a0f5f3afd4a9 providerName=docker serviceName=user-service
+2025-11-11T19:48:09Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:48:09Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:48:10Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-998a5bd12ad689f3c819e3c89a3b7c34a35b07167e1f3d4cbbb909805135a7a1 providerName=docker serviceName=auth-service
+2025-11-11T19:48:10Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-998a5bd12ad689f3c819e3c89a3b7c34a35b07167e1f3d4cbbb909805135a7a1 providerName=docker serviceName=auth-service
+2025-11-11T19:48:10Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-35a1c7e73746c5916a230fefde8d5876cbfe478e107ecebb5530a0f5f3afd4a9 providerName=docker serviceName=user-service
+2025-11-11T19:48:10Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-35a1c7e73746c5916a230fefde8d5876cbfe478e107ecebb5530a0f5f3afd4a9 providerName=docker serviceName=user-service
+2025-11-11T19:48:10Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:48:10Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-2f72baaf4b0a14b855921cabfc667a313b8a01f93370205afb47ddc61661551a providerName=docker serviceName=device-service
+2025-11-11T19:58:51Z WRN A new release has been found: 3.6.0. Please consider updating.
+2025-11-11T20:05:18Z ERR Error while Peeking first byte error="read tcp 172.19.0.7:80->172.19.0.1:47858: i/o timeout"
+2025-11-11T20:09:15Z INF I have to go...
+2025-11-11T20:09:15Z INF Stopping server gracefully
+2025-11-11T20:09:15Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:09:15Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:09:15Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:09:15Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:09:15Z INF Server stopped
+2025-11-11T20:09:15Z INF Shutting down
+2025-11-11T20:09:27Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T20:09:27Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T20:09:27Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T20:09:27Z INF Starting provider *traefik.Provider
+2025-11-11T20:09:27Z INF Starting provider *docker.Provider
+2025-11-11T20:09:27Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T20:09:37Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:37Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-2c399038d61ab19c7e58c95b96df931b2da0cdc45436311cbff83ba2e5d4bf9a providerName=docker serviceName=auth-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-2c399038d61ab19c7e58c95b96df931b2da0cdc45436311cbff83ba2e5d4bf9a providerName=docker serviceName=auth-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-12f1796fde7585b51cc0b6f5c9d0e5f2bb3edb4723360cc775af63218c8cd894 providerName=docker serviceName=user-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-12f1796fde7585b51cc0b6f5c9d0e5f2bb3edb4723360cc775af63218c8cd894 providerName=docker serviceName=user-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-3f7f8a3a2b42bbcbac6a708620d87c83c9c5f0bc6aa373536f836cc9c387af18 providerName=docker serviceName=device-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-2c399038d61ab19c7e58c95b96df931b2da0cdc45436311cbff83ba2e5d4bf9a providerName=docker serviceName=auth-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-2c399038d61ab19c7e58c95b96df931b2da0cdc45436311cbff83ba2e5d4bf9a providerName=docker serviceName=auth-service
+2025-11-11T20:09:38Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-12f1796fde7585b51cc0b6f5c9d0e5f2bb3edb4723360cc775af63218c8cd894 providerName=docker serviceName=user-service
+2025-11-11T20:09:38Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-12f1796fde7585b51cc0b6f5c9d0e5f2bb3edb4723360cc775af63218c8cd894 providerName=docker serviceName=user-service
+2025-11-11T20:17:32Z INF I have to go...
+2025-11-11T20:17:32Z INF Stopping server gracefully
+2025-11-11T20:17:32Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:17:32Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:17:32Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:17:32Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:17:32Z INF Server stopped
+2025-11-11T20:17:32Z INF Shutting down
+2025-11-11T20:17:41Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T20:17:41Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T20:17:41Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T20:17:41Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T20:17:41Z INF Starting provider *traefik.Provider
+2025-11-11T20:17:41Z INF Starting provider *docker.Provider
+2025-11-11T20:17:51Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:17:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:17:52Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-199e12b2a9aa73bcab85f96c6e0326a301b099492a5d0addbd85151484f2f35a providerName=docker serviceName=user-service
+2025-11-11T20:17:52Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-199e12b2a9aa73bcab85f96c6e0326a301b099492a5d0addbd85151484f2f35a providerName=docker serviceName=user-service
+2025-11-11T20:17:52Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:17:52Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:17:53Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-199e12b2a9aa73bcab85f96c6e0326a301b099492a5d0addbd85151484f2f35a providerName=docker serviceName=user-service
+2025-11-11T20:17:53Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-199e12b2a9aa73bcab85f96c6e0326a301b099492a5d0addbd85151484f2f35a providerName=docker serviceName=user-service
+2025-11-11T20:17:53Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-7230a833619348d7c3dba584a6462b19bc8d23611de6f292c0e57f6267547ae9 providerName=docker serviceName=auth-service
+2025-11-11T20:17:53Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-7230a833619348d7c3dba584a6462b19bc8d23611de6f292c0e57f6267547ae9 providerName=docker serviceName=auth-service
+2025-11-11T20:17:53Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:17:53Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-7c32f5f7bdede6813378a051f89fafa6c1adf1bdfa1f01761a6830d8cf63d9f4 providerName=docker serviceName=device-service
+2025-11-11T20:23:54Z INF I have to go...
+2025-11-11T20:23:54Z INF Stopping server gracefully
+2025-11-11T20:23:54Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:23:54Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:23:54Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:23:54Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:23:54Z INF Server stopped
+2025-11-11T20:23:54Z INF Shutting down
+2025-11-11T20:24:05Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T20:24:05Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T20:24:05Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T20:24:05Z INF Starting provider *traefik.Provider
+2025-11-11T20:24:05Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T20:24:05Z INF Starting provider *docker.Provider
+2025-11-11T20:24:17Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:17Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:18Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-801347eb8e1415bf4995eb111db2bcb90369246f11d2375cdb653128101cc0f0 providerName=docker serviceName=auth-service
+2025-11-11T20:24:18Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-801347eb8e1415bf4995eb111db2bcb90369246f11d2375cdb653128101cc0f0 providerName=docker serviceName=auth-service
+2025-11-11T20:24:18Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:18Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:18Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-bb58e599df0b7aed45c9de63e001d452f671a71555f7cac8c8eed26842827c7c providerName=docker serviceName=user-service
+2025-11-11T20:24:18Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-bb58e599df0b7aed45c9de63e001d452f671a71555f7cac8c8eed26842827c7c providerName=docker serviceName=user-service
+2025-11-11T20:24:19Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-801347eb8e1415bf4995eb111db2bcb90369246f11d2375cdb653128101cc0f0 providerName=docker serviceName=auth-service
+2025-11-11T20:24:19Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-801347eb8e1415bf4995eb111db2bcb90369246f11d2375cdb653128101cc0f0 providerName=docker serviceName=auth-service
+2025-11-11T20:24:19Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:19Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-d2d481df19076ecebee9230a791e4417aec89a976ce39b80344603b0d17c22ad providerName=docker serviceName=device-service
+2025-11-11T20:24:19Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-bb58e599df0b7aed45c9de63e001d452f671a71555f7cac8c8eed26842827c7c providerName=docker serviceName=user-service
+2025-11-11T20:24:19Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-bb58e599df0b7aed45c9de63e001d452f671a71555f7cac8c8eed26842827c7c providerName=docker serviceName=user-service
+2025-11-11T20:29:27Z INF I have to go...
+2025-11-11T20:29:27Z INF Stopping server gracefully
+2025-11-11T20:29:27Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:29:27Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:29:27Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:29:27Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:29:27Z INF Server stopped
+2025-11-11T20:29:27Z INF Shutting down
+2025-11-11T20:29:40Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T20:29:40Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T20:29:40Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T20:29:40Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T20:29:40Z INF Starting provider *traefik.Provider
+2025-11-11T20:29:40Z INF Starting provider *docker.Provider
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-0201ea621b972fe3770a0720e59a672a4b271af9922dc9c19d5c7732887e6166 providerName=docker serviceName=device-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-0201ea621b972fe3770a0720e59a672a4b271af9922dc9c19d5c7732887e6166 providerName=docker serviceName=device-service
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-4b796fdc6ae42b91b131a62db9f16a6a0a345d31020ddd74582f7e8ec00241a8 providerName=docker serviceName=auth-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-4b796fdc6ae42b91b131a62db9f16a6a0a345d31020ddd74582f7e8ec00241a8 providerName=docker serviceName=auth-service
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-0201ea621b972fe3770a0720e59a672a4b271af9922dc9c19d5c7732887e6166 providerName=docker serviceName=device-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-0201ea621b972fe3770a0720e59a672a4b271af9922dc9c19d5c7732887e6166 providerName=docker serviceName=device-service
+2025-11-11T20:29:51Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:29:51Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-e85e94c573262a73dc5f28034c39ffd56330f077b2894c99de6c238e3f3ed37c providerName=docker serviceName=user-service
+2025-11-11T20:35:09Z INF I have to go...
+2025-11-11T20:35:09Z INF Stopping server gracefully
+2025-11-11T20:35:09Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:35:09Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:35:09Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:35:09Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:35:09Z INF Server stopped
+2025-11-11T20:35:09Z INF Shutting down
+2025-11-11T20:35:18Z INF Traefik version 3.0.4 built on 2024-07-02T13:46:37Z version=3.0.4
+2025-11-11T20:35:18Z INF 
+Stats collection is disabled.
+Help us improve Traefik by turning this feature on :)
+More details on: https://doc.traefik.io/traefik/contributing/data-collection/
+
+2025-11-11T20:35:18Z INF Starting provider aggregator aggregator.ProviderAggregator
+2025-11-11T20:35:18Z INF Starting provider *acme.ChallengeTLSALPN
+2025-11-11T20:35:18Z INF Starting provider *traefik.Provider
+2025-11-11T20:35:18Z INF Starting provider *docker.Provider
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-3a82038d6d436b4aec474de73c33f66257d0460fc819bb21cfb5f81fb9159d81 providerName=docker serviceName=auth-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-3a82038d6d436b4aec474de73c33f66257d0460fc819bb21cfb5f81fb9159d81 providerName=docker serviceName=auth-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-1dccdc74d67d5f7becca8d18e2a8fc10bf3eb8114f14ae2d581a59f0bb6d076a providerName=docker serviceName=user-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-1dccdc74d67d5f7becca8d18e2a8fc10bf3eb8114f14ae2d581a59f0bb6d076a providerName=docker serviceName=user-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/device-service". Maybe you're missing the project's prefix in the label? container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.8" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/device-service". container=device-service-deployment-sd-e3749bf65c105831a44fbfc8f5937257e84bff9285ff857cd6cf7b8fa7d5a2f0 providerName=docker serviceName=device-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/auth-service". Maybe you're missing the project's prefix in the label? container=auth-service-deployment-sd-3a82038d6d436b4aec474de73c33f66257d0460fc819bb21cfb5f81fb9159d81 providerName=docker serviceName=auth-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.9" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/auth-service". container=auth-service-deployment-sd-3a82038d6d436b4aec474de73c33f66257d0460fc819bb21cfb5f81fb9159d81 providerName=docker serviceName=auth-service
+2025-11-11T20:35:31Z WRN Could not find network named "proxy-network" for container "/user-service". Maybe you're missing the project's prefix in the label? container=user-service-deployment-sd-1dccdc74d67d5f7becca8d18e2a8fc10bf3eb8114f14ae2d581a59f0bb6d076a providerName=docker serviceName=user-service
+2025-11-11T20:35:31Z WRN Defaulting to first available network (&{"deployment-sd_proxy-network" "172.19.0.10" '\x00' "" "82062b7eb241a2d07f1fd1a12d62e9c0067154f8e1f3554fb83357d0901b77db"}) for container "/user-service". container=user-service-deployment-sd-1dccdc74d67d5f7becca8d18e2a8fc10bf3eb8114f14ae2d581a59f0bb6d076a providerName=docker serviceName=user-service
+2025-11-11T20:44:16Z INF I have to go...
+2025-11-11T20:44:16Z INF Stopping server gracefully
+2025-11-11T20:44:16Z ERR error="accept tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:44:16Z ERR error="close tcp [::]:8080: use of closed network connection" entryPointName=traefik
+2025-11-11T20:44:16Z ERR error="accept tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:44:16Z ERR error="close tcp [::]:80: use of closed network connection" entryPointName=web
+2025-11-11T20:44:16Z INF Server stopped
+2025-11-11T20:44:16Z INF Shutting down

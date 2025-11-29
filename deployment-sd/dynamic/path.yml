@@ -1,0 +1,43 @@
+http:
+  routers:
+    api-gateway-router:
+      rule: "Host(`localhost`) && (PathPrefix(`/auth`) || PathPrefix(`/users`) || PathPrefix(`/devices`) || PathPrefix(`/monitoring`) || PathPrefix(`/webjars`) || PathPrefix(`/v3/api-docs`) || PathPrefix(`/swagger-ui`))"
+      entryPoints:
+        - web
+      service: service-api-gateway
+      middlewares:
+        - cors-headers
+
+    nginx-frontend:
+      rule: "Host(`localhost`)"
+      entryPoints:
+        - web
+      service: service-nginx
+      priority: 1
+
+  middlewares:
+    cors-headers:
+      headers:
+        accessControlAllowMethods:
+          - "GET"
+          - "POST"
+          - "PUT"
+          - "DELETE"
+          - "OPTIONS"
+        accessControlAllowOriginList:
+          - "http://localhost:3000"
+        accessControlAllowHeaders:
+          - "Authorization"
+          - "Content-Type"
+        accessControlAllowCredentials: true
+
+  services:
+    service-api-gateway:
+      loadBalancer:
+        servers:
+          - url: "http://api-gateway:8083"
+
+    service-nginx:
+      loadBalancer:
+        servers:
+          - url: "http://nginx:80"
