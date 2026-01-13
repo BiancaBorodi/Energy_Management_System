@@ -8,8 +8,12 @@ import com.example.devicemanagement.entities.Device;
 import com.example.devicemanagement.handlers.exceptions.model.ResourceNotFoundException;
 import com.example.devicemanagement.repositories.DeviceRepository;
 import com.example.devicemanagement.repositories.ValidUserRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.core.Message;
+import org.springframework.amqp.core.MessageProperties;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,12 +30,17 @@ public class DeviceService {
     private final DeviceRepository deviceRepository;
     private final ValidUserRepository validUserRepository;
     private final RabbitTemplate rabbitTemplate;
+    private final ObjectMapper objectMapper;
 
     @Autowired
-    public DeviceService(DeviceRepository deviceRepository, ValidUserRepository validUserRepository, RabbitTemplate rabbitTemplate) {
+    public DeviceService(DeviceRepository deviceRepository,
+                         ValidUserRepository validUserRepository,
+                         RabbitTemplate rabbitTemplate,
+                         ObjectMapper objectMapper) {
         this.deviceRepository = deviceRepository;
         this.validUserRepository = validUserRepository;
         this.rabbitTemplate = rabbitTemplate;
+        this.objectMapper = objectMapper;
     }
 
     public List<DeviceDTO> findAllDevices() {
@@ -73,12 +82,7 @@ public class DeviceService {
         device = deviceRepository.save(device);
         LOGGER.debug("Device with id {} was inserted in db", device.getId());
 
-        try {
-            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "device.created", device.getId());
-            LOGGER.info("Published device.created event for Device ID: {}", device.getId());
-        } catch (Exception e) {
-            LOGGER.error("Failed to publish device creation event", e);
-        }
+        sendSyncMessage("device.created", DeviceBuilder.toDeviceDTO(device));
 
         return device.getId();
     }
@@ -93,7 +97,8 @@ public class DeviceService {
         LOGGER.debug("Device with id {} was deleted from db", id);
 
         try {
-            rabbitTemplate.convertAndSend(RabbitConfig.EXCHANGE_NAME, "device.deleted", id);
+            Message message = new Message(id.toString().getBytes(), new MessageProperties());
+            rabbitTemplate.send(RabbitConfig.EXCHANGE_NAME, "device.deleted", message);
             LOGGER.info("Published device.deleted event for Device ID: {}", id);
         } catch (Exception e) {
             LOGGER.error("Failed to publish device deletion event", e);
@@ -113,7 +118,26 @@ public class DeviceService {
 
         Device savedDevice = deviceRepository.save(existingDevice);
         LOGGER.debug("Device with id {} was updated in db", id);
+
+        sendSyncMessage("device.updated", DeviceBuilder.toDeviceDTO(savedDevice));
+
         return DeviceBuilder.toDeviceDetailsDTO(savedDevice);
+    }
+
+    private void sendSyncMessage(String routingKey, DeviceDTO dto) {
+        try {
+            String jsonPayload = objectMapper.writeValueAsString(dto);
+
+            Message message = new Message(jsonPayload.getBytes(), new MessageProperties());
+
+            rabbitTemplate.send(RabbitConfig.EXCHANGE_NAME, routingKey, message);
+
+            LOGGER.info("Published {} event (Raw JSON) for Device ID: {}", routingKey, dto.getId());
+        } catch (JsonProcessingException e) {
+            LOGGER.error("Failed to serialize device DTO for sync", e);
+        } catch (Exception e) {
+            LOGGER.error("Failed to publish {} event", routingKey, e);
+        }
     }
 
     public DeviceDetailsDTO assignDeviceToUser(UUID deviceId, UUID userId) {
@@ -133,6 +157,9 @@ public class DeviceService {
 
         Device savedDevice = deviceRepository.save(device);
         LOGGER.debug("Device with id {} was assigned to user {}", deviceId, userId);
+
+        sendSyncMessage("device.updated", DeviceBuilder.toDeviceDTO(savedDevice));
+
         return DeviceBuilder.toDeviceDetailsDTO(savedDevice);
     }
 
@@ -148,6 +175,9 @@ public class DeviceService {
 
         Device savedDevice = deviceRepository.save(device);
         LOGGER.debug("Device with id {} was unassigned", deviceId);
+
+        sendSyncMessage("device.updated", DeviceBuilder.toDeviceDTO(savedDevice));
+
         return DeviceBuilder.toDeviceDetailsDTO(savedDevice);
     }
 
@@ -198,6 +228,9 @@ public class DeviceService {
 
         Device savedDevice = deviceRepository.save(existingDevice);
         LOGGER.debug("Device with id {} was patched in db", id);
+
+        sendSyncMessage("device.updated", DeviceBuilder.toDeviceDTO(savedDevice));
+
         return DeviceBuilder.toDeviceDetailsDTO(savedDevice);
     }
 }

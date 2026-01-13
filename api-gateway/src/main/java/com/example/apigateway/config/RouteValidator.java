@@ -16,7 +16,9 @@ public class RouteValidator {
             "/swagger-ui",
             "/v3/api-docs",
             "/webjars",
-            "/swagger-resources"
+            "/swagger-resources",
+
+            "/ws"
     );
 
     public Predicate<ServerHttpRequest> isSecured =

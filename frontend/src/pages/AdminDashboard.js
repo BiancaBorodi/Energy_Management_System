@@ -1,10 +1,14 @@
 import React, { useState, useEffect, useContext } from 'react';
+import SockJS from 'sockjs-client';
+import { Stomp } from '@stomp/stompjs';
+
 import { getUsers, getAllDevices, getAllAuthUsers } from '../services/api';
 import AuthContext from '../context/AuthContext';
 import LogoutButton from '../components/common/LogoutButton';
 import Header from '../components/common/Header';
 import UserTable from '../components/Admin/UserTable';
 import DeviceTable from '../components/Admin/DeviceTable';
+import AdminChatComponent from '../components/Admin/AdminChatComponent';
 import '../styles/Dashboard.css';
 
 const AdminDashboard = () => {
@@ -15,6 +19,8 @@ const AdminDashboard = () => {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    const [stompClient, setStompClient] = useState(null);
 
     const fetchData = async () => {
         setLoading(true);
@@ -30,7 +36,7 @@ const AdminDashboard = () => {
             setAuthUsers(authResponse.data);
         } catch (err) {
             console.error("Failed to fetch data:", err);
-            setError("Failed to load data. Please try again later.");
+            setError("Failed to load data.");
         } finally {
             setLoading(false);
         }
@@ -40,10 +46,29 @@ const AdminDashboard = () => {
         fetchData();
     }, []);
 
-    const combinedUsers = users.map(user => {
-        const authInfo = authUsers.find(auth => auth.userId === user.id);
+    useEffect(() => {
+        if (!user) return;
+
+        const socket = new SockJS('http://localhost/ws');
+        const client = Stomp.over(socket);
+        const token = localStorage.getItem('token');
+
+        client.connect({ 'Authorization': 'Bearer ' + token }, () => {
+            console.log("✅ WebSocket Connected (Admin)!");
+            setStompClient(client);
+        }, (error) => {
+            console.error("❌ WebSocket Error:", error);
+        });
+
+        return () => {
+            if (client && client.connected) client.disconnect();
+        };
+    }, [user]);
+
+    const combinedUsers = users.map(u => {
+        const authInfo = authUsers.find(auth => auth.userId === u.id);
         return {
-            ...user,
+            ...u,
             role: authInfo ? authInfo.role : 'N/A',
             username: authInfo ? authInfo.username : 'N/A'
         };
@@ -68,15 +93,13 @@ const AdminDashboard = () => {
 
                         <div className="table-section">
                             <h3>Devices</h3>
-                            <DeviceTable
-                                devices={devices}
-                                users={combinedUsers}
-                                onDataChange={fetchData}
-                            />
+                            <DeviceTable devices={devices} users={combinedUsers} onDataChange={fetchData} />
                         </div>
                     </>
                 )}
             </main>
+
+            <AdminChatComponent stompClient={stompClient} allUsers={combinedUsers} />
         </div>
     );
 };

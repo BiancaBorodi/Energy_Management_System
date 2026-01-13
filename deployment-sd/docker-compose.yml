@@ -210,6 +210,22 @@ services:
     networks:
       - proxy-network
 
+  # --- MICROSERVICE 5: WEBSOCKET SERVICE ---
+  websocket-service:
+    build:
+      context: ../websocket-service
+      dockerfile: Dockerfile
+    container_name: websocket-service
+    restart: on-failure
+    environment:
+      # Must match the URL used in other services
+      - RABBITMQ_URL=amqps://xxafisnr:68ya3ptgO2vzwLsPPs-GrnxXW-y1YSHm@kangaroo.rmq.cloudamqp.com/xxafisnr
+      - GEMINI_API_KEY=AIzaSyDISm9Fodmj2MJla0XTfKQKUo06cs96krg
+    ports:
+      - "8086:8086"
+    networks:
+      - proxy-network
+
   backend:
     image: python:3.10-slim
     container_name: backend

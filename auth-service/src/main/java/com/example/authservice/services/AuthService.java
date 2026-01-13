@@ -103,7 +103,8 @@ public class AuthService {
         String token = jwtService.generateToken(authUser);
 
         LOGGER.info("Login successful for user: {}", loginDTO.getUsername());
-        return new LoginResponseDTO(token, authUser.getUsername(), authUser.getRole());
+
+        return new LoginResponseDTO(token, authUser.getUsername(), authUser.getRole(), authUser.getUserId());
     }
 
     public AuthUserDTO findByUserId(UUID userId) {

@@ -21,9 +21,23 @@ export const AuthProvider = ({ children }) => {
     const login = async (username, password) => {
         try {
             const response = await api.login(username, password);
-            const { token, role, username: loggedInUsername } = response.data;
 
-            const userData = { username: loggedInUsername, role };
+            console.log("LOGIN RESPONSE:", response.data);
+
+            const { token, role, username: loggedInUsername, id, userId } = response.data;
+
+            const finalId = id || userId;
+
+            if (!finalId) {
+                console.error("CRITICAL: Backend did not return a User ID!");
+            }
+
+            const userData = {
+                username: loggedInUsername,
+                role,
+                id: finalId
+            };
+
             setUser(userData);
             setToken(token);
 
@@ -38,7 +52,7 @@ export const AuthProvider = ({ children }) => {
 
         } catch (error) {
             console.error("Login failed:", error);
-            alert("Login failed! Please check your username and password.");
+            alert("Login failed!");
         }
     };
 

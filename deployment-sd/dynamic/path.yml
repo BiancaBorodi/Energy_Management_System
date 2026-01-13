@@ -1,5 +1,6 @@
 http:
   routers:
+    # 1. API Gateway Router (REST API)
     api-gateway-router:
       rule: "Host(`localhost`) && (PathPrefix(`/auth`) || PathPrefix(`/users`) || PathPrefix(`/devices`) || PathPrefix(`/monitoring`) || PathPrefix(`/webjars`) || PathPrefix(`/v3/api-docs`) || PathPrefix(`/swagger-ui`))"
       entryPoints:
@@ -8,6 +9,16 @@ http:
       middlewares:
         - cors-headers
 
+    # 2. WebSocket Router (NEW) - Routes /ws to the WebSocket Service
+    websocket-router:
+      rule: "Host(`localhost`) && PathPrefix(`/ws`)"
+      entryPoints:
+        - web
+      service: service-websocket
+      middlewares:
+        - cors-headers
+
+    # 3. Frontend Router (Fallback for everything else)
     nginx-frontend:
       rule: "Host(`localhost`)"
       entryPoints:
@@ -32,6 +43,7 @@ http:
         accessControlAllowCredentials: true
 
   services:
+    # Service Definitions
     service-api-gateway:
       loadBalancer:
         servers:
@@ -41,3 +53,9 @@ http:
       loadBalancer:
         servers:
           - url: "http://nginx:80"
+
+    # NEW: WebSocket Service Definition
+    service-websocket:
+      loadBalancer:
+        servers:
+          - url: "http://websocket-service:8086"
